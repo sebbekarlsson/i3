@@ -21,9 +21,10 @@ set $aqua #689d68
 set $gray #a89984
 set $darkgray #1d2021
 set $white #ffffff
+set $orange #d17b49
 
 # class                 border|backgr|text|indicator|child_border
-client.focused          $red $red $darkgray $red $red
+client.focused          $orange $orange $darkgray $orange $orange
 client.focused_inactive $darkgray $darkgray $yellow $bg $darkgray
 client.unfocused        $darkgray $darkgray $yellow $bg $darkgray
 client.urgent           $red $red $white $red $red
@@ -32,7 +33,7 @@ client.urgent           $red $red $white $red $red
 # windows
 new_window 1pixel
 #for_window [class="^.*"] border pixel 1
-for_window [class="^.*"] border pixel 0
+for_window [class="^.*"] border pixel 2
 
 # lockscreen
 bindsym $mod+l exec "~/.config/i3lock/fuzzy_lock.sh"
@@ -42,10 +43,13 @@ bindsym $mod+l exec "~/.config/i3lock/fuzzy_lock.sh"
 floating_modifier $mod
 
 # start a terminal
-bindsym $mod+Return exec st
+bindsym $mod+Return exec alacritty
 
 # screenshot
-bindsym --release $mod+Ctrl+p exec scrot /home/ianertson/scrot.png -s
+#bindsym --release $mod+Ctrl+p exec scrot /home/ianertson/scrot.png -s -f
+bindsym --release $mod+Ctrl+p exec /home/ianertson/.local/bin/shot_cli -o /home/ianertson/scrot.png
+#bindsym --release $mod+Ctrl+p exec flameshot gui && pkill -f flameshot
+
 bindsym --release $mod+Ctrl+k exec /usr/local/bin/keyswitch.out
 
 # inject code snippet
@@ -149,6 +153,7 @@ bindsym $mod+Shift+r restart
 bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'Do you really want to exit i3? This will end your X session.' -b 'Yes, exit i3' 'i3-msg exit'"
 
 exec /home/ianertson/.config/i3/multimonitor.sh
+
 
 # resize window (you can also use the mouse for that)
 mode "resize" {

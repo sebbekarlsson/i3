@@ -1,0 +1,8 @@
+#!/bin/sh
+# Start the picom compositor in the background. Bitwig needs it to avoid
+# leaving trails behind moving plugin windows.
+if pgrep -x picom >/dev/null; then
+    echo "picom is already running"
+    exit 0
+fi
+exec picom --daemon --backend xrender --config /dev/null

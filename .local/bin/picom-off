@@ -1,0 +1,7 @@
+#!/bin/sh
+# Stop the picom compositor.
+if pkill -x picom; then
+    echo "picom stopped"
+else
+    echo "picom is not running"
+fi
